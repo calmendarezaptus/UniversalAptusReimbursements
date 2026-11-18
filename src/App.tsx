@@ -14,6 +14,7 @@ import {
   deshacerReembolso, diasDesde, ESTADO_CLIENTE, formatFecha, formatMoney, getPendientes, getReembolsados, hoyLocal, marcarReembolso, marcarVarios,
   totalSeleccion, validateFecha, type Gasto, type GrupoPendiente,
 } from '@/lib/reembolsos'
+import { MenuButton } from '@/components/MenuButton'
 
 type Modal = { isOpen: boolean; type: StatusModalType; title: string; message: string }
 const uncertainOf = (error: unknown) => error instanceof Error && 'uncertain' in error && (error as { uncertain?: boolean }).uncertain === true
@@ -138,6 +139,7 @@ function App() {
               <div className="flex items-center gap-3">
                 <h1 className="text-2xl font-bold text-slate-900 tracking-tight">Reembolsos a abogados</h1>
                 <ThemeMenu theme={theme} setTheme={setTheme} />
+                <MenuButton />
               </div>
               <p className="text-slate-500 text-sm mt-0.5">Gastos que un abogado pagó de su bolsa y lo que el despacho ya le devolvió</p>
             </div>
